@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panneaux pas à pas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Overpass:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+<div class="wrap head">
+<div>
+<h1>Les panneaux, pas à pas</h1>
+<p class="lead">Les vrais panneaux du code de la route, expliqués simplement. Regarde-les, fais-les défiler, retourne des cartes, fais des quiz et joue aux familles, à ton rythme.</p>
+</div>
+<div class="prog">
+<p aria-live="polite"><b id="kn">0</b> panneaux connus sur <span id="tot">0</span></p>
+<div class="meter"><i id="mt"></i></div>
+<div class="reset" id="reset"></div>
+</div>
+</div>
+<nav class="wrap tabs" aria-label="Modes d’apprentissage">
+<button class="tab" data-v="apprendre">1. Apprendre</button>
+<button class="tab" data-v="cartes">2. Cartes mémoire</button>
+<button class="tab" data-v="quiz">3. Quiz</button>
+<button class="tab" data-v="familles">4. Jeu des familles</button>
+<button class="tab" data-v="defiler">5. Défiler</button>
+<button class="tab" data-v="examen">6. Examen chrono</button>
+</nav>
+<div class="lane"></div>
+</header>
+
+<main class="wrap">
+<p class="empty" id="loading">Chargement des panneaux…</p>
+
+<section id="v-apprendre" class="view" hidden>
+<h2 class="t">D’abord, la forme. Ensuite, le dessin.</h2>
+<p class="intro">Chaque famille a sa forme et sa couleur. Si tu reconnais la forme, tu sais déjà ce que le panneau veut dire, même sans connaître le dessin.</p>
+<div class="fams" id="fams"></div>
+<h2 class="t">Tous les panneaux</h2>
+<p class="intro">Touche un panneau pour voir son explication, une astuce pour le retenir, et l’écouter à voix haute.</p>
+<div class="tools"><input class="search" id="search" type="search" placeholder="Chercher un panneau (ex. : stop, vélo, piétons, A14)" aria-label="Chercher un panneau"></div>
+<div class="chips" id="lchips"></div>
+<p class="count" id="lcount"></p>
+<div class="tiles" id="tiles"></div>
+</section>
+
+<section id="v-cartes" class="view" hidden>
+<h2 class="t">Cartes mémoire</h2>
+<p class="intro">Regarde le panneau, essaie de dire ce qu’il veut dire, puis retourne la carte. Si tu ne savais pas, la carte revient un peu plus tard : c’est en la revoyant que tu la retiens.</p>
+<div class="chips" id="cchips"></div>
+<div class="row" style="margin-bottom:18px"><label class="chip" style="display:inline-flex;align-items:center;gap:8px"><input type="checkbox" id="onlynew"> Seulement ceux que je ne connais pas encore</label></div>
+<div class="stage" id="cstage"></div>
+</section>
+
+<section id="v-quiz" class="view" hidden>
+<h2 class="t">Quiz</h2>
+<p class="intro">20 questions, avec des réponses numérotées de 1 à 4. Parfois tu vois le panneau et tu choisis son nom, parfois l’inverse. Après chaque réponse, tu as l’explication.</p>
+<div class="stage" id="qstage"></div>
+</section>
+
+<section id="v-familles" class="view" hidden>
+<h2 class="t">Jeu des familles</h2>
+<p class="intro">Le plus important à l’examen : reconnaître la famille d’un panneau en une seconde. Regarde la forme et la couleur, et choisis la bonne famille.</p>
+<div class="stage" id="fstage"></div>
+</section>
+
+<section id="v-defiler" class="view" hidden>
+<h2 class="t">Défiler les panneaux</h2>
+<p class="intro">Un panneau à la fois, avec son explication. Glisse avec le doigt, ou utilise les flèches (aussi celles du clavier).</p>
+<div class="chips" id="schips"></div>
+<div class="swipebar"><button class="nav" id="sprev" aria-label="Panneau précédent">‹</button><b id="spos" aria-live="polite"></b><button class="nav" id="snext" aria-label="Panneau suivant">›</button></div>
+<div class="track" id="track" tabindex="0" aria-label="Panneaux à faire défiler"></div>
+<p class="swipehint">Glisse vers la gauche pour le panneau suivant.</p>
+</section>
+
+<section id="v-examen" class="view" hidden>
+<h2 class="t">Examen chrono</h2>
+<p class="intro">30 panneaux tirés au hasard, chacun affiché 10 secondes, comme à l’examen. Écris tes réponses sur papier, puis compare avec le corrigé. Tu peux aussi télécharger la série pour l’imprimer et faire le test entièrement sur papier.</p>
+<div class="stage" id="estage"></div>
+</section>
+</main>
+
+<footer class="wrap">Visuels des panneaux : Wikimedia Commons, d’après les modèles officiels de l’arrêté du 24 novembre 1967, réunis par la bibliothèque libre <a href="https://www.npmjs.com/package/@road-signs/fr">@road-signs/fr</a> (licence MIT). Les panneaux marqués « dessin simplifié » n’avaient pas de visuel officiel disponible. Ta progression est gardée dans ce navigateur uniquement.</footer>
+
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dname">
+<div class="box">
+<div class="big" id="dsvg"></div>
+<p class="famname" id="dfam"></p>
+<h2 id="dname"></h2>
+<p id="dsens"></p>
+<p class="tip" id="dtip"></p>
+<div class="row">
+<button class="btn" id="dsay">Écouter</button>
+<button class="btn okb" id="dknow"></button>
+</div>
+<div class="row">
+<button class="btn" id="dprev">‹ Précédent</button>
+<button class="btn" id="dnext">Suivant ›</button>
+<button class="btn main" id="dclose">Fermer</button>
+</div>
+</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
